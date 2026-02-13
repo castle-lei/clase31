@@ -3,42 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paella Pokémon 🍲</title>
+    <title>Batalla Pokémon ⚡</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <div class="battle-container">
         <header>
-            <h1>🍲 Paella Pokémon 🍲</h1>
-            <p>¡Una paella con los Pokémon más deliciosos!</p>
+            <h1>⚡ BATALLA PIKACHU vs ? ⚡</h1>
+            <p>¡Derrota al oponente y sé el maestro Pokémon!</p>
         </header>
         
-        <div id="canvas-container"></div>
+        <div class="battle-stats">
+            <div class="pokemon-stats player-stats">
+                <div class="pokemon-side my-pokemon">
+                    <h3 id="playerName">Pikachu</h3>
+                    <div class="pokemon-image">⚡</div>
+                </div>
+                <div class="hp-info">
+                    <div class="hp-bar-container">
+                        <div class="hp-bar" id="playerHP"></div>
+                    </div>
+                    <p id="playerHPText">150/150 HP</p>
+                </div>
+            </div>
+            
+            <div div class="pokemon-side enemy-pokemon">
+                    <h3 id="enemyName">Charizard</h3>
+                    <div class="pokemon-image-enemy">🔥</div>
+                </div>
+                <div class="hp-info">
+                    <div class="hp-bar-container">
+                        <div class="hp-bar" id="enemyHP"></div>
+                    </div>
+                    <p id="enemyHPText">120/120 HP</p>
+                </div">
+                <h3 id="enemyName">Charizard</h3>
+                <div class="hp-bar-container">
+                    <div class="hp-bar" id="enemyHP"></div>
+                </div>
+                <p id="enemyHPText">100/100 HP</p>
+            </div>
+        </div>
+        
+        <div class="battle-info">
+            <p id="battleMessage">¡Elige tu ataque!</p>
+        </div>
         
         <div class="controls">
-            <div class="control-item">
-                <label for="rotationSpeed">Velocidad de rotación:</label>
-                <input type="range" id="rotationSpeed" min="0" max="10" value="2" step="0.1">
-            </div>
-            <div class="control-item">
-                <label for="zoom">Zoom:</label>
-                <input type="range" id="zoom" min="0.5" max="10" value="3" step="0.5">
-            </div>
-            <button id="resetBtn">Reiniciar vista</button>
+            <button class="attack-btn" data-attack="Rayo">⚡ Rayo (30 DMG)</button>
+            <button class="attack-btn" data-attack="Ataque Rápido">💨 Ataque Rápido (15 DMG)</button>
+            <button class="attack-btn" data-attack="Impactrueno">🔥 Impactrueno (40 DMG)</button>
+            <button class="attack-btn" data-attack="Defensa">🛡️ Defensa (50% menos daño)</button>
         </div>
         
-        <div class="info">
-            <h2>Ingredientes Pokémon:</h2>
-            <ul>
-                <li>🌾 Arroz básico</li>
-                <li>🔥 Squirtle marinero</li>
-                <li>⚡ Pikachu especiero</li>
-                <li>🌿 Bulbasaur herbáceo</li>
-                <li>🔥 Charmander tostado</li>
-                <li>💜 Haunter fantasmagórico</li>
-            </ul>
-        </div>
+        <button id="resetBtn" class="reset-btn">Nueva Batalla</button>
     </div>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
